@@ -1,0 +1,21 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: user-service
+  # Database Configuration
+  datasource:
+    url:
+      ${DB_URL:jdbc:mysql://localhost:3306/order_management_user_db}
+    username:
+      ${DB_USERNAME:irs}
+    password:
+      ${DB_PASSWORD:Test123}
+    driver-class-name:
+      com.mysql.cj.jdbc.Driver
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false

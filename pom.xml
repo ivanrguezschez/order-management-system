@@ -16,7 +16,11 @@
 	<name>order-management-system</name>
 	<description>Aplicación de gestión de pedidos con arquitectura de microservicios (Spring Boot, Spring Cloud)</description>
 
-	<properties>
+	<modules>
+        <module>user-service</module>
+    </modules>
+
+    <properties>
 		<java.version>21</java.version>
 		<maven.compiler.source>21</maven.compiler.source>
 		<maven.compiler.target>21</maven.compiler.target>
