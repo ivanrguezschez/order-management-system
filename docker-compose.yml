@@ -47,10 +47,27 @@ services:
       - order_db_data:/var/lib/mysql
     networks:
       - order_management_network
+
+  ### Mysql database for Payments
+  order_management_payment_db:
+    container_name: order_management_payment_db
+    image: mysql:8.4.13.1
+    environment:
+      MYSQL_DATABASE: order_management_payment_db
+      MYSQL_USER: irs
+      MYSQL_PASSWORD: Test123
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - 3309:3306
+    volumes:
+      - payment_db_data:/var/lib/mysql
+    networks:
+      - order_management_network
 volumes:
   user_db_data:
   product_db_data:
   order_db_data:
+  payment_db_data:
 networks:
   order_management_network:
     driver: bridge

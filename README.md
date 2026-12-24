@@ -27,3 +27,12 @@ Base de datos MySQL "order_management_order_db"
 CREATE DATABASE order_management_order_db;
 
 USE order_management_order_db;
+
+### Payment Service
+Microservicio de pagos (payments).
+
+Base de datos MySQL "order_management_payment_db"
+
+CREATE DATABASE order_management_payment_db;
+
+USE order_management_payment_db;
