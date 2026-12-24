@@ -18,3 +18,12 @@ Base de datos MySQL "order_management_product_db"
 CREATE DATABASE order_management_product_db;
 
 USE order_management_product_db;
+
+### Order Service
+Microservicio de pedidos (orders).
+
+Base de datos MySQL "order_management_order_db"
+
+CREATE DATABASE order_management_order_db;
+
+USE order_management_order_db;
