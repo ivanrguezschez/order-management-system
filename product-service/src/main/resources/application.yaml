@@ -1,0 +1,24 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: product-service
+  # Database Configuration
+  datasource:
+    url:
+      ${DB_URL:jdbc:mysql://localhost:3307/order_management_product_db}
+    username:
+      ${DB_USERNAME:irs}
+    password:
+      ${DB_PASSWORD:Test123}
+    driver-class-name:
+      com.mysql.cj.jdbc.Driver
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
