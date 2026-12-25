@@ -36,3 +36,12 @@ Base de datos MySQL "order_management_payment_db"
 CREATE DATABASE order_management_payment_db;
 
 USE order_management_payment_db;
+
+### Notification Service
+Microservicio de notificaciones (notifications).
+
+Base de datos MySQL "order_management_notification_db"
+
+CREATE DATABASE order_management_notification_db;
+
+USE order_management_notification_db;
