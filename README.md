@@ -38,6 +38,7 @@ http://localhost:8083/swagger-ui.html
 
 Se comunica con el servicio de productos (Product Service) mediante:
 - RestClient
+- OpenFeign
 
 ### Payment Service
 Microservicio de pagos (payments).

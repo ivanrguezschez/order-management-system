@@ -7,7 +7,7 @@ import org.springframework.web.client.RestClient;
 
 @Component
 @RequiredArgsConstructor
-public class ProductService {
+public class ProductRestClientService {
 
     private final RestClient productRestClient;
 

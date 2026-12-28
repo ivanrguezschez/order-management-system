@@ -1,6 +1,6 @@
 package com.irs.orderservice.service;
 
-import com.irs.orderservice.client.ProductService;
+import com.irs.orderservice.client.ProductFeignClientService;
 import com.irs.orderservice.dto.request.OrderItemRequest;
 import com.irs.orderservice.dto.request.OrderRequest;
 import com.irs.orderservice.dto.response.OrderItemResponse;
@@ -26,7 +26,9 @@ public class OrderServiceImpl implements OrderService {
 
     private final OrderRepository orderRepository;
 
-    private final ProductService productService;
+    //private final ProductRestClientService productRestClientService;
+
+    private final ProductFeignClientService productFeignClientService;
 
     @Transactional
     public OrderResponse createOrder(OrderRequest orderRequest) {
@@ -38,7 +40,8 @@ public class OrderServiceImpl implements OrderService {
         BigDecimal totalAmount = BigDecimal.ZERO;
 
         for (OrderItemRequest orderItemRequest : orderRequest.items()) {
-            ProductResponse productResponse = this.productService.getProductById(orderItemRequest.productId());
+            //ProductResponse productResponse = this.productRestClientService.getProductById(orderItemRequest.productId());
+            ProductResponse productResponse = this.productFeignClientService.getProductById(orderItemRequest.productId());
 
             OrderItem orderItem = new OrderItem();
 
