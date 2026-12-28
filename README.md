@@ -19,6 +19,10 @@ CREATE DATABASE order_management_product_db;
 
 USE order_management_product_db;
 
+Open API / Swagger
+
+http://localhost:8082/swagger-ui.html
+
 ### Order Service
 Microservicio de pedidos (orders).
 
@@ -27,6 +31,13 @@ Base de datos MySQL "order_management_order_db"
 CREATE DATABASE order_management_order_db;
 
 USE order_management_order_db;
+
+Open API / Swagger
+
+http://localhost:8083/swagger-ui.html
+
+Se comunica con el servicio de productos (Product Service) mediante:
+- RestClient
 
 ### Payment Service
 Microservicio de pagos (payments).

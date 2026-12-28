@@ -22,3 +22,7 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
+
+services:
+  product:
+    base-url: ${PRODUCT_SERVICE_URL:http://localhost:8082}

@@ -13,10 +13,10 @@ public record OrderItemRequest(
 
     @NotNull(message = "Cantidad es requerida")
     @Positive(message = "Cantidad debe ser mayor que cero")
-    Integer quantity,
+    Integer quantity
 
-    @NotNull(message = "Precio unitario es requerida")
-    @Positive(message = "Precio unitario debe ser mayor que cero")
-    BigDecimal unitPrice
+    //@NotNull(message = "Precio unitario es requerida")
+    //@Positive(message = "Precio unitario debe ser mayor que cero")
+    //BigDecimal unitPrice
 ) {
 }

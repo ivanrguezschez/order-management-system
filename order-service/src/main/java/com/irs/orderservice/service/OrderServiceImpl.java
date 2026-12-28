@@ -1,9 +1,11 @@
 package com.irs.orderservice.service;
 
+import com.irs.orderservice.client.ProductService;
 import com.irs.orderservice.dto.request.OrderItemRequest;
 import com.irs.orderservice.dto.request.OrderRequest;
 import com.irs.orderservice.dto.response.OrderItemResponse;
 import com.irs.orderservice.dto.response.OrderResponse;
+import com.irs.orderservice.dto.response.ProductResponse;
 import com.irs.orderservice.entity.Order;
 import com.irs.orderservice.entity.OrderItem;
 import com.irs.orderservice.enums.OrderStatus;
@@ -24,6 +26,8 @@ public class OrderServiceImpl implements OrderService {
 
     private final OrderRepository orderRepository;
 
+    private final ProductService productService;
+
     @Transactional
     public OrderResponse createOrder(OrderRequest orderRequest) {
         Order order = new Order();
@@ -34,11 +38,16 @@ public class OrderServiceImpl implements OrderService {
         BigDecimal totalAmount = BigDecimal.ZERO;
 
         for (OrderItemRequest orderItemRequest : orderRequest.items()) {
+            ProductResponse productResponse = this.productService.getProductById(orderItemRequest.productId());
+
             OrderItem orderItem = new OrderItem();
 
             orderItem.setProductId(orderItemRequest.productId());
             orderItem.setQuantity(orderItemRequest.quantity());
-            BigDecimal unitPrice = orderItemRequest.unitPrice();
+
+            //BigDecimal unitPrice = orderItemRequest.unitPrice();
+            BigDecimal unitPrice = productResponse.price();
+
             BigDecimal lineTotal = unitPrice.multiply(BigDecimal.valueOf(orderItemRequest.quantity()));
             orderItem.setUnitPrice(unitPrice);
             orderItem.setLineTotal(lineTotal);
